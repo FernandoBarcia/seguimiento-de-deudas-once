@@ -1,0 +1,19 @@
+# Nunca versionar datos de usuarios ni copias de seguridad.
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*.sqlite*
+*.db
+*.json
+!package.json
+!package-lock.json
+datos/
+backups/
+copias/
+node_modules/
+dist/
+*.zip
+.DS_Store
+__pycache__/
+*.pyc

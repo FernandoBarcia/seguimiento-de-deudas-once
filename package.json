@@ -1,0 +1,12 @@
+{
+  "name": "seguimiento-de-deudas-once",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Seguimiento local de deudas e importaciones Excel, sin instalación ni servicios externos",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/engine.test.cjs",
+    "check": "node --check src/engine.cjs && node --check src/ui.js"
+  },
+  "engines": { "node": ">=22" }
+}

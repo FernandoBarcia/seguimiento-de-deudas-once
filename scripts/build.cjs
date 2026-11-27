@@ -1,0 +1,10 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const read=file=>fs.readFileSync(path.join(root,'src',file),'utf8');
+const safe=source=>source.replace(/<\/script/gi,'<\\/script');
+const html=read('index.html').replace('__STYLE__',()=>read('style.css')).replace('__ENGINE__',()=>safe(read('engine.cjs'))).replace('__UI__',()=>safe(read('ui.js')));
+if(/__(STYLE|ENGINE|UI)__/.test(html)||html.includes('fetch('))throw new Error('La aplicación debe ser autónoma y sin peticiones de red.');
+fs.mkdirSync(path.join(root,'dist'),{recursive:true});
+fs.writeFileSync(path.join(root,'dist','Seguimiento-de-deudas-ONCE.html'),html);
+console.log('Generado dist/Seguimiento-de-deudas-ONCE.html');
